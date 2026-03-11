@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook Machine à Clients — Digital-Hermind</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A6BFF;
+    --blue-dark: #0D4FCC;
+    --bg: #F4F7FF;
+    --card: #FFFFFF;
+    --text: #0D1626;
+    --muted: #6B7A99;
+    --border: #E2E8F5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── REVEAL simple fade+slide ── */
+  .r {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .r.on { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: .08s; }
+  .d2 { transition-delay: .16s; }
+  .d3 { transition-delay: .24s; }
+
+  /* ── NAV ── */
+  nav {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .logo { font-weight: 800; font-size: 15px; color: var(--blue); }
+  .nav-tag { font-size: 11px; font-weight: 700; color: var(--blue); background: #EBF1FF; border-radius: 20px; padding: 5px 12px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0D1626 0%, #1A2B50 100%);
+    color: #fff;
+    text-align: center;
+    padding: 52px 20px 48px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(26,107,255,.22);
+    border: 1px solid rgba(26,107,255,.4);
+    color: #7EB3FF;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 30px; margin-bottom: 20px;
+  }
+  .dot { width: 6px; height: 6px; background: #7EB3FF; border-radius: 50%; animation: blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+  h1 {
+    font-size: clamp(27px, 7vw, 44px);
+    font-weight: 800; line-height: 1.13; letter-spacing: -.03em;
+    max-width: 540px; margin: 0 auto 14px;
+  }
+  h1 em { font-style: normal; color: #5EA3FF; }
+
+  .hero-sub {
+    font-size: clamp(14px, 3.5vw, 16px);
+    color: #93A8C8; max-width: 400px; margin: 0 auto 30px; line-height: 1.65; font-weight: 400;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--blue); color: #fff;
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    text-decoration: none; padding: 17px 28px;
+    border-radius: 10px; width: 100%; max-width: 360px;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .hero-note { margin-top: 11px; font-size: 12px; color: #6A80A5; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 40px 20px; max-width: 540px; margin: 0 auto; }
+  .sec-label { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  h2 { font-size: clamp(21px, 5vw, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 22px; }
+  h2 em { font-style: normal; color: var(--blue); }
+
+  /* ── 4C GRID ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 14px;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(26,107,255,.1); }
+  .card-tag { font-size: 10px; font-weight: 700; color: var(--blue); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 7px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* ── LISTE ── */
+  .hr { height: 1px; background: var(--border); margin: 0 20px; }
+  .benefits { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .benefits li { display: flex; align-items: flex-start; gap: 11px; font-size: 14px; color: #2D3A55; line-height: 1.5; }
+  .bicon {
+    min-width: 20px; height: 20px;
+    background: #EBF1FF; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--blue); margin-top: 1px;
+  }
+
+  /* ── CTA BAS ── */
+  .cta-wrap { padding: 12px 20px 44px; max-width: 540px; margin: 0 auto; }
+  .cta-box {
+    background: linear-gradient(135deg, #0D1626, #1A2B50);
+    border-radius: 16px; padding: 34px 22px; text-align: center; color: #fff;
+  }
+  .cta-box h2 { color: #fff; margin-bottom: 8px; font-size: clamp(19px, 5vw, 25px); }
+  .cta-box p { color: #93A8C8; font-size: 14px; margin-bottom: 22px; line-height: 1.65; }
+
+  .legal {
+    margin-top: 18px; font-size: 11px; color: #4A5F7A; line-height: 1.8;
+    text-align: left; border-top: 1px solid rgba(255,255,255,.08); padding-top: 14px;
+  }
+  .legal a { color: #7EB3FF; text-decoration: none; }
+
+  footer {
+    text-align: center; padding: 18px; font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+
+  #pb { position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); width: 0; z-index: 100; }
+</style>
+</head>
+<body>
+
+<div id="pb"></div>
+
+<nav>
+  <div class="logo">Digital-Hermind</div>
+  <div class="nav-tag">📘 Formation gratuite</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="pill"><span class="dot"></span> Formation Exclusive</div>
+  <h1>Attire <em>20 à 50 clients</em><br>par mois sur Facebook</h1>
+  <p class="hero-sub">La Méthode 4C — posts viraux, scripts de conversion et tunnel de vente prouvé. Zéro publicité payante.</p>
+  <a href="https://digitalhermind.mychariow.shop/prd_6zxwbw/checkout" class="btn" target="_blank" rel="noopener">
+    📥 Recevoir le Livre Gratuitement
+  </a>
+  <p class="hero-note">⚡ Accès immédiat après confirmation</p>
+</div>
+
+<!-- 4C -->
+<div class="section">
+  <div class="sec-label r">Le Système</div>
+  <h2 class="r d1">La Méthode <em>4C</em></h2>
+  <div class="grid2">
+    <div class="card r d1"><div class="card-tag">C1</div><div class="card-title">Contenu</div><div class="card-desc">5 types de posts viraux qui déclenchent des commentaires qualifiés.</div></div>
+    <div class="card r d2"><div class="card-tag">C2</div><div class="card-title">Conversation</div><div class="card-desc">Chaque commentaire devient un prospect chaud en privé.</div></div>
+    <div class="card r d2"><div class="card-tag">C3</div><div class="card-title">Confiance</div><div class="card-desc">Construis ta crédibilité avec des preuves sociales.</div></div>
+    <div class="card r d3"><div class="card-tag">C4</div><div class="card-title">Conversion</div><div class="card-desc">Scripts Messenger & WhatsApp prêts à copier-coller.</div></div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- BÉNÉFICES -->
+<div class="section" style="padding-top:34px;">
+  <div class="sec-label r">Ce que tu reçois</div>
+  <h2 class="r d1">Contenu du <em>guide</em></h2>
+  <ul class="benefits">
+    <li class="r d1"><span class="bicon">✓</span> Les 5 formules de posts viraux prêtes à utiliser</li>
+    <li class="r d2"><span class="bicon">✓</span> Structure Hook-Problème-Révélation-CTA</li>
+    <li class="r d2"><span class="bicon">✓</span> Script de conversion en 5 messages (Messenger)</li>
+    <li class="r d3"><span class="bicon">✓</span> Tunnel Facebook → WhatsApp → Paiement</li>
+    <li class="r d3"><span class="bicon">✓</span> 30 idées de posts + routine quotidienne complète</li>
+  </ul>
+</div>
+
+<div class="hr"></div>
+
+<!-- CTA FINAL -->
+<div class="cta-wrap">
+  <div style="height:28px"></div>
+  <div class="cta-box r">
+    <h2>Prêt à générer tes<br>premiers clients ?</h2>
+    <p>Reçois le guide complet maintenant<br>et applique dès aujourd'hui.</p>
+    <a href="https://digitalhermind.mychariow.shop/prd_6zxwbw/checkout" class="btn" target="_blank" rel="noopener">
+      📥 Recevoir le Livre Maintenant
+    </a>
+    <div class="legal">
+      <strong style="color:#6A80A5">© 2025 Digital-Hermind — Tous droits réservés.</strong><br>
+      Toute reproduction, redistribution ou revente de ce eBook est strictement interdite sans autorisation écrite. Contact : <a href="mailto:digitalhermind@gmail.com">digitalhermind@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="mailto:digitalhermind@gmail.com">digitalhermind@gmail.com</a> · digital-hermind.cm
+</footer>
+
+<script>
+  const pb = document.getElementById('pb');
+  window.addEventListener('scroll', () => {
+    const max = document.body.scrollHeight - window.innerHeight;
+    if (max > 0) pb.style.width = (window.scrollY / max * 100) + '%';
+  }, { passive: true });
+
+  const els = document.querySelectorAll('.r');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
